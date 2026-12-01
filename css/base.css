@@ -1,0 +1,197 @@
+/* ==========================================================================
+   ESTILOS BASE DEL DOCUMENTO
+   --------------------------------------------------------------------------
+   Reset, tipografía, estructura general (navbar / contenido / pie) y
+   utilidades globales. Los estilos internos de cada Web Component viven
+   en su propio Shadow DOM (ver js/estilos/).
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--altura-navbar) + var(--espacio-4));
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-base);
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  background-image:
+    radial-gradient(ellipse at 0% 0%, rgba(37, 99, 235, 0.07), transparent 45%),
+    radial-gradient(ellipse at 100% 0%, rgba(245, 158, 11, 0.07), transparent 40%);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color var(--duracion-media) var(--curva-suave),
+    color var(--duracion-media) var(--curva-suave);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-enlace);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* ---------- Estructura principal ---------- */
+
+/* Se reserva el espacio de la barra antes de que el componente cargue
+   (evita saltos en el contenido). */
+barra-navegacion {
+  display: block;
+  min-height: var(--altura-navbar);
+}
+
+pie-pagina {
+  display: block;
+}
+
+.contenido-principal {
+  flex: 1;
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin-inline: auto;
+  padding: var(--espacio-8) var(--espacio-4) var(--espacio-12);
+}
+
+.contenido-principal:focus {
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .contenido-principal {
+    padding-inline: var(--espacio-6);
+  }
+}
+
+/* Cada página que se monta en el contenido entra con una animación suave.
+   "backwards" aplica el estado inicial durante la espera y, al terminar,
+   deja el elemento libre (no congela ninguna transformación). */
+.contenido-principal > * {
+  animation: entrada-pagina var(--duracion-lenta) var(--curva-suave) backwards;
+}
+
+@keyframes entrada-pagina {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Accesibilidad ---------- */
+
+/* Enlace para saltar directo al contenido con el teclado */
+.saltar-contenido {
+  position: absolute;
+  left: var(--espacio-4);
+  top: -100px;
+  z-index: calc(var(--z-navbar) + 1);
+  padding: var(--espacio-2) var(--espacio-4);
+  border-radius: var(--radio-md);
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--duracion-rapida) var(--curva-suave);
+}
+
+.saltar-contenido:focus {
+  top: var(--espacio-2);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+/* Oculta visualmente un elemento pero lo deja disponible para lectores de pantalla */
+.solo-lectores {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+::selection {
+  background: var(--ambar-200);
+  color: var(--gris-900);
+}
+
+.aviso-noscript {
+  max-width: 32rem;
+  margin: var(--espacio-8) auto;
+  padding: var(--espacio-4) var(--espacio-6);
+  border-radius: var(--radio-md);
+  background: var(--color-advertencia-suave);
+  color: var(--color-advertencia);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Barra de desplazamiento ---------- */
+html {
+  scrollbar-color: var(--color-borde-fuerte) transparent;
+}
+
+/* ---------- Movimiento reducido ----------
+   Respeta a las personas que configuran su sistema para evitar animaciones. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

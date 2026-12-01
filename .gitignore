@@ -1,0 +1,11 @@
+# Configuración local de editores
+.vscode/
+.idea/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencias (solo si se usa algún servidor local con npm)
+node_modules/
